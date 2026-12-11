@@ -62,8 +62,8 @@ test("stashSearchSequence", () => {
 });
 
 test("copyChord", () => {
-  expect(copyChord("Alt")).toEqual({ mods: "CTRL ALT", key: "C" });
-  expect(copyChord("Shift")).toEqual({ mods: "CTRL SHIFT", key: "C" });
+  expect(copyChord("Alt")).toEqual({ mods: "CTRL", key: "C" });
+  expect(copyChord("Shift")).toEqual({ mods: "CTRL", key: "C" });
   expect(copyChord("Ctrl")).toEqual({ mods: "CTRL", key: "C" });
 });
 
@@ -141,7 +141,7 @@ describe("Actions (keys sent over the request socket)", () => {
     const { actions, sent, events } = setup({ address: "0xabc" });
     const text = await actions.copyItem({ type: "copy-item", target: "price-check", focusOverlay: true });
     expect(text).toStartWith("Item Class: Rings");
-    expect(sent.map((s) => s.expr)).toEqual([chord("CTRL ALT", "C")]);
+    expect(sent.map((s) => s.expr)).toEqual([chord("CTRL", "C")]);
     expect(events).toEqual([
       { target: "price-check", clipboard: text, position: { x: 5, y: 6 }, focusOverlay: true },
       "active",

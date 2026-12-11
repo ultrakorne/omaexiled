@@ -78,14 +78,12 @@ Hover an item in game and press a hotkey:
 Price check. Both open a locked price check (like `Ctrl+Alt+D`) and only act
 while the game is focused:
 
-- **Also open on the game's own Ctrl+Alt+C**: the game's copy key
-  (`Ctrl+Alt+C`, or `Ctrl` + your advanced-descriptions key + `C`) copies the
+- **Also open on the game's own Ctrl+C**: the game's copy key copies the
   item as usual and also opens the price check. The item stays on your
-  clipboard.
+  clipboard. (Since PoE2 1.0 a plain `Ctrl+C` copies the full item text,
+  mod details included.)
 - **Open on any copied item (clipboard watch)**: every item the game copies,
-  however you copied it, opens a price check. An item copied without the
-  advanced-descriptions key (plain `Ctrl+C`) lacks the mod details, so the
-  price check may miss or misread mods.
+  however you copied it, opens a price check.
 
 **Bar icon.** Dim while OmaExiled is stopped, normal while it runs, accent
 colored while Path of Exile 2 is open.

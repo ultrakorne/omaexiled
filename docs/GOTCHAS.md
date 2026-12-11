@@ -153,7 +153,8 @@ unidentified items and similar on open.
 - Never `pkill -f <pattern>`: the pattern also matches the shell running
   it. Use `pkill -x <name>` or a pid.
 - The renderer's `*.index.bin` data files are generated
-  (`npm run make-index-files`, done by `make build`); without them most
+  (`node src/assets/make-index-files.mjs`, done by `make build`, and by
+  vite/vitest through their `make-index-files` plugin); without them most
   parser tests fail and the app cannot start.
 - Sockette (the renderer's WebSocket) stops reconnecting on close codes
   1000/1001/1005; the backend closes with other codes.

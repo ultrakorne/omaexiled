@@ -1,6 +1,7 @@
 import path from "path";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import { makeIndexFilesPlugin } from "./src/assets/vite-plugin-make-indexes";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
   optimizeDeps: {
     esbuildOptions: { target: "esnext" },
   },
-  plugins: [vue()],
+  plugins: [vue(), makeIndexFilesPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

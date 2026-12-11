@@ -113,7 +113,7 @@ function expectValid(config: Config) {
   expect(new Set(ids).size).toBe(ids.length);
   // OverlayWindow's topmostWidget needs a numeric z-order
   expect(config.widgets.some((w) => typeof w.wmZorder === "number")).toBe(true);
-  expect(config.configVersion).toBe(38);
+  expect(config.configVersion).toBe(39);
 }
 
 function hostConfig(config: Config) {
@@ -180,6 +180,22 @@ describe("upgradeConfig", () => {
     expectValid(config);
     const upgraded: any = config.widgets.find((w) => w.wmType === "price-check");
     expect(upgraded.searchOnHover).toBe(false);
+  });
+
+  it("adds the FilterBlade hotkey to a configVersion 38 config, unset", () => {
+    const v38: any = defaultConfig();
+    v38.configVersion = 38;
+    delete itemCheck(v38).filterBladeKey;
+    const config = upgradeConfig(v38);
+    expectValid(config);
+    expect(itemCheck(config).filterBladeKey).toBe(null);
+  });
+
+  it("keeps the FilterBlade hotkey of an EE2 0.16.5 config", () => {
+    const ee2 = ee2Config();
+    ee2.configVersion = 36;
+    itemCheck(ee2).filterBladeKey = "Alt + F";
+    expect(itemCheck(upgradeConfig(ee2)).filterBladeKey).toBe("Alt + F");
   });
 
   it("keeps the copy triggers of its own configs", () => {

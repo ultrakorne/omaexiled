@@ -96,8 +96,10 @@ export function hotkeyToHyprland(hotkey: string): HyprCombo | null {
 
 export const COPY_ITEM_BASE = "Ctrl + C";
 
-export function copyItemShortcut(showModsKey: string) {
-  return mergeTwoHotkeys(COPY_ITEM_BASE, showModsKey);
+// PoE2 1.0: the game copies the advanced item text on plain Ctrl + C, so
+// EE2 0.16.5 (upstream 133d9fc8) ignores the show-mods key here.
+export function copyItemShortcut(_showModsKey: string) {
+  return mergeTwoHotkeys(COPY_ITEM_BASE, "Ctrl");
 }
 
 // EE2 `updateActions`: drop hotkeys the app itself injects (reserved) and

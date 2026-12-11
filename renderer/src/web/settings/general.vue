@@ -1,8 +1,8 @@
 <template>
   <div class="max-w-md p-2">
     <div class="mb-4">
-      <div class="flex-1 mb-1">{{ t(":language") }}</div>
-      <select v-model="language" class="p-1 rounded bg-gray-700 w-24">
+      <div class="mb-1 flex-1">{{ t(":language") }}</div>
+      <select v-model="language" class="w-24 rounded bg-gray-700 p-1">
         <option value="en">English</option>
         <option value="ru">Русский</option>
         <option value="cmn-Hant">正體中文</option>
@@ -12,17 +12,18 @@
         <option value="es">Español</option>
         <option value="pt">Português (Brasil)</option>
         <option value="fr">Français</option>
+        <option value="th">ภาษา</option>
       </select>
     </div>
     <div class="mb-4" v-if="language !== 'en'">
-      <div class="flex-1 mb-1">{{ t(":preferred_trade_site") }}</div>
-      <select v-model="preferredTradeSite" class="p-1 rounded bg-gray-700 w-24">
+      <div class="mb-1 flex-1">{{ t(":preferred_trade_site") }}</div>
+      <select v-model="preferredTradeSite" class="w-24 rounded bg-gray-700 p-1">
         <option value="default">{{ tradeUrl }}</option>
         <option value="www">www.pathofexile.com</option>
       </select>
     </div>
     <div class="mb-4" v-if="language === 'cmn-Hant'">
-      <div class="flex-1 mb-1">{{ t("realm") }}</div>
+      <div class="mb-1 flex-1">{{ t("realm") }}</div>
       <div class="flex gap-x-4">
         <ui-radio v-model="realm" value="pc-ggg">{{
           t("realm_intl")
@@ -33,11 +34,11 @@
       </div>
     </div>
     <div class="mb-4">
-      <div class="flex-1 mb-1">{{ t(":font_size") }}</div>
+      <div class="mb-1 flex-1">{{ t(":font_size") }}</div>
       <div class="flex gap-1">
         <input
           v-model.number="fontSize"
-          class="rounded bg-gray-900 px-1 block w-16 font-poe text-center"
+          class="font-poe block w-16 rounded bg-gray-900 px-1 text-center"
         />
         <span>px</span>
       </div>
@@ -46,20 +47,20 @@
       t(":restore_clipboard")
     }}</ui-checkbox>
     <div class="mb-4">
-      <div class="flex-1 mb-1">{{ t(":poe_cfg_file") }}</div>
+      <div class="mb-1 flex-1">{{ t(":poe_cfg_file") }}</div>
       <input
         v-model.trim="gameConfig"
-        class="rounded bg-gray-900 px-1 block w-full font-sans"
+        class="block w-full rounded bg-gray-900 px-1 font-sans"
         placeholder="...?/My Games/Path of Exile 2/poe2_production_Config.ini"
       />
     </div>
-    <hr class="mb-4 mx-8 border-gray-700" />
+    <hr class="mx-8 mb-4 border-gray-700" />
     <div class="mb-2">
       <div class="mb-1">{{ t(":overlay_bg") }}</div>
-      <div class="flex gap-4 items-baseline">
+      <div class="flex items-baseline gap-4">
         <input
           v-model="overlayBackground"
-          class="rounded bg-gray-900 px-1 block w-48 font-poe text-center"
+          class="font-poe block w-48 rounded bg-gray-900 px-1 text-center"
         />
         <ui-radio v-model="overlayBackground" value="rgba(255, 255, 255, 0)">{{
           t(":overlay_bg_none")
@@ -76,15 +77,15 @@
       t(":overlay_always_close")
     }}</ui-checkbox>
     <div class="mb-4">
-      <div class="flex-1 mb-1">
+      <div class="mb-1 flex-1">
         {{ t(":window_title") }}
-        <span class="bg-gray-200 text-gray-900 rounded px-1">{{
+        <span class="rounded bg-gray-200 px-1 text-gray-900">{{
           t("Restart required")
         }}</span>
       </div>
       <input
         v-model="windowTitle"
-        class="rounded bg-gray-900 px-1 block w-full mb-1 font-poe"
+        class="font-poe mb-1 block w-full rounded bg-gray-900 px-1"
       />
     </div>
   </div>
@@ -151,6 +152,8 @@ export default defineComponent({
             return "br.pathofexile.com";
           case "fr":
             return "fr.pathofexile.com";
+          case "th":
+            return "th.pathofexile.com";
         }
       }),
       preferredTradeSite: computed<typeof props.config.preferredTradeSite>({

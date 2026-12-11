@@ -32,7 +32,7 @@ describe("GameConfig", () => {
     cfg.readConfig(FIXTURE);
     expect(cfg.showModsKey).toBe("Alt");
     expect(cfg.actualPath).toBe(FIXTURE);
-    expect(copyChord(cfg.showModsKey)).toEqual({ mods: "CTRL ALT", key: "C" });
+    expect(copyChord(cfg.showModsKey)).toEqual({ mods: "CTRL", key: "C" });
     expect(lines).toEqual([]);
   });
 
@@ -52,12 +52,12 @@ describe("GameConfig", () => {
     expect(cfg.actualPath).toBe(FIXTURE);
   });
 
-  test("Shift as show-mods key -> Ctrl+Shift+C", () => {
+  test("Shift as show-mods key -> still plain Ctrl+C", () => {
     const p = iniWith("shift.ini", "[ACTION_KEYS]\nshow_advanced_item_descriptions=16\n");
     const cfg = new GameConfig(logger().l, []);
     cfg.readConfig(p);
     expect(cfg.showModsKey).toBe("Shift");
-    expect(copyChord(cfg.showModsKey)).toEqual({ mods: "CTRL SHIFT", key: "C" });
+    expect(copyChord(cfg.showModsKey)).toEqual({ mods: "CTRL", key: "C" });
   });
 
   test("Ctrl -> plain Ctrl+C; key with modifier", () => {

@@ -352,8 +352,9 @@ id to the `HostConfig.shortcuts` entry. PoE2 is the window whose class is
 | stash search | configured | `Ctrl+F`, `Ctrl+V`, `Enter` |
 | overlay key | `Shift+Space` | toggle active (EE2: the menu plus open widgets) |
 
-Copy chord = `Ctrl+C` merged with PoE2's "show advanced item descriptions"
-key from its ini (default Alt), i.e. `Ctrl+Alt+C`. Each key step is one
+Copy chord = plain `Ctrl+C`: since PoE2 1.0 the game copies the advanced
+item text without the "show advanced item descriptions" key (EE2 0.16.5,
+upstream `133d9fc8`; before that it was `Ctrl+Alt+C`). Each key step is one
 `/eval` of `_G.omaexiled.chord(window, mods, key, 20)` from the binds module:
 it presses every modifier as a key of its own (`Control_L`, `Alt_L`, …;
 Wine ignores the modifier mask of a key event), then the key, all in that
@@ -375,7 +376,7 @@ that already has a non-OmaExiled bind at startup (the user's old
 
 | Path | What |
 |---|---|
-| `renderer/` | EE2's Vue app, trimmed (vendored from upstream `cca30662`; `git log -- renderer` shows every change) |
+| `renderer/` | EE2's Vue app, trimmed (vendored from upstream `cca30662`, synced to `ea5ef6ea` = EE2 v0.16.5; `git log -- renderer` shows every change) |
 | `ipc/` | event types shared by renderer and backend |
 | `backend/` | Bun backend (`src/`, `test/`) |
 | `host/` | Qt 6 host (`omaexiled-host.pro`, `src/`, `qml/`) |
@@ -387,7 +388,7 @@ that already has a non-OmaExiled bind at startup (the user's old
 
 ## Build, run, test
 
-- `make` builds the renderer (`npm ci`, `make-index-files`, `vite build`),
+- `make` builds the renderer (`npm ci`, `src/assets/make-index-files.mjs`, `vite build`),
   the host (`qmake6 && make`), the fake game, and installs backend deps.
 - `make test` runs the renderer suite (vitest, must stay at upstream's
   527 passing minus tests of dropped features) and the backend suite

@@ -31,6 +31,7 @@ export default {
         wikiKey: null,
         poedbKey: null,
         craftOfExileKey: null,
+        filterBladeKey: null,
         stashSearchKey: null,
         samePricedKey: null,
         samePricedType: "both",

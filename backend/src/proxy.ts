@@ -19,6 +19,7 @@ export const PROXY_HOSTS = new Map<string, boolean>([
   ["es.pathofexile.com", true],
   ["br.pathofexile.com", true],
   ["fr.pathofexile.com", true],
+  ["th.pathofexile.com", true],
   ["poe.ninja", false],
   ["www.poeprices.info", false],
   // EE2 author's mirror of poe.ninja data

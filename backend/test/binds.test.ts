@@ -27,9 +27,9 @@ describe("planBinds", () => {
 
   test("game copy chord pass-through bind", () => {
     const binds = planBinds(DEFAULT_HOST_CONFIG.shortcuts, { ...opts, gameCopyBind: true });
-    expect(binds.at(-1)).toMatchObject({ id: "game-copy", shortcut: "Ctrl + Alt + C", mode: "pass" });
+    expect(binds.at(-1)).toMatchObject({ id: "game-copy", shortcut: "Ctrl + C", mode: "pass" });
     const shift = planBinds([], { ...opts, showModsKey: "Shift", gameCopyBind: true });
-    expect(shift.at(-1)!.hypr.combo).toBe("CTRL + SHIFT + C");
+    expect(shift.at(-1)!.hypr.combo).toBe("CTRL + C");
   });
 
   test("ids for item-check actions, stash search and duplicates", () => {
@@ -98,7 +98,7 @@ describe("generateBindsLua", () => {
   ["F5"] = { id = "chat-0" },
   ["F9"] = { id = "chat-1" },
   ["Escape"] = { id = "close-panel", panel = true },
-  ["CTRL + ALT + C"] = { id = "game-copy", pass = true },
+  ["CTRL + C"] = { id = "game-copy", pass = true },
 }`);
   });
 

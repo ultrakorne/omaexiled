@@ -1,7 +1,7 @@
 <template>
   <div
     style="top: 0; left: 0; height: 100%; width: 100%; position: absolute"
-    class="flex grow h-full pointer-events-none"
+    class="pointer-events-none flex h-full grow"
     :class="{
       'flex-row': clickPosition === 'stash',
       'flex-row-reverse': clickPosition === 'inventory',
@@ -10,7 +10,7 @@
     <div class="layout-column shrink-0" style="width: var(--game-panel)"></div>
     <div
       id="price-window"
-      class="layout-column shrink-0 text-gray-200 pointer-events-auto"
+      class="layout-column pointer-events-auto shrink-0 text-gray-200"
       style="width: 28.75rem"
     >
       <AppTitleBar
@@ -49,7 +49,7 @@
         <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
         <div v-else class="w-8" />
       </AppTitleBar>
-      <div class="grow layout-column min-h-0 bg-gray-800">
+      <div class="layout-column min-h-0 grow bg-gray-800">
         <background-info />
         <check-position-circle
           v-if="showCheckPos"
@@ -72,7 +72,7 @@
               }}
             </p>
           </ui-error-box>
-          <pre class="bg-gray-900 rounded m-4 overflow-x-hidden p-2">{{
+          <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
             item.error.rawText
           }}</pre>
         </template>
@@ -179,15 +179,15 @@ export default defineComponent({
         showSeller: false,
         searchStatRange: 10,
         showCursor: true,
-        rememberCurrency: false,
         // New Settings EE2
         defaultAllSelected: false,
         itemHoverTooltip: "keybind",
         alwaysShowTier: false,
         coreCurrency: "exalted",
         currencyVolume: "both",
-        rememberListingType: false,
         initialDelay: 48,
+        defaultCurrency: null,
+        listingType: "securable",
         savedAugments: {},
       };
     },

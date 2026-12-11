@@ -79,9 +79,9 @@ describe("hotkeyToHyprland", () => {
 });
 
 describe("copyItemShortcut", () => {
-  test("merges Ctrl + C with the show-mods key", () => {
-    expect(copyItemShortcut("Alt")).toBe("Ctrl + Alt + C");
-    expect(copyItemShortcut("Shift")).toBe("Ctrl + Shift + C");
+  test("is plain Ctrl + C whatever the show-mods key (PoE2 1.0)", () => {
+    expect(copyItemShortcut("Alt")).toBe("Ctrl + C");
+    expect(copyItemShortcut("Shift")).toBe("Ctrl + C");
     expect(copyItemShortcut("Ctrl")).toBe("Ctrl + C");
   });
 });
@@ -95,7 +95,7 @@ const pc = (shortcut: string, extra: Partial<ShortcutAction> = {}): ShortcutActi
 describe("validateShortcuts (EE2 Shortcuts.updateActions)", () => {
   test("reserved hotkeys are dropped with EE2's message", () => {
     const { logger, lines } = quietLogger();
-    const reserved = ["Ctrl + C", "Ctrl + V", "Ctrl + A", "Ctrl + F", "Ctrl + Enter", "Home", "Delete", "Enter", "ArrowUp", "ArrowRight", "ArrowLeft", "Ctrl + Alt + C"];
+    const reserved = ["Ctrl + C", "Ctrl + V", "Ctrl + A", "Ctrl + F", "Ctrl + Enter", "Home", "Delete", "Enter", "ArrowUp", "ArrowRight", "ArrowLeft"];
     const out = validateShortcuts([...reserved.map((s) => pc(s)), pc("Ctrl + D")], "Alt", logger);
     expect(out.map((a) => a.shortcut)).toEqual(["Ctrl + D"]);
     expect(lines).toEqual(
@@ -103,9 +103,9 @@ describe("validateShortcuts (EE2 Shortcuts.updateActions)", () => {
     );
   });
 
-  test("the copy chord follows the game's show-mods key", () => {
+  test("the show-mods key no longer reserves a second copy chord", () => {
     const out = validateShortcuts([pc("Ctrl + Alt + C"), pc("Ctrl + Shift + C")], "Shift");
-    expect(out.map((a) => a.shortcut)).toEqual(["Ctrl + Alt + C"]);
+    expect(out.map((a) => a.shortcut)).toEqual(["Ctrl + Alt + C", "Ctrl + Shift + C"]);
   });
 
   test("duplicates disable every action on the hotkey except toggle-overlay", () => {

@@ -77,7 +77,7 @@ holds the item text.
 If it fails, report: nothing at all, a panel with "unknown item" / parse
 error, or a panel for a *previous* item; the display mode; the log lines
 around the key press (look for `copy`, `clipboard`, `send_shortcut`); whether
-`Ctrl+Alt+C` pressed by hand in game puts the item text on the clipboard
+`Ctrl+C` pressed by hand in game puts the item text on the clipboard
 (`wl-paste` in a terminal).
 
 ### 2. The panel appears above the game (both modes)
@@ -385,11 +385,11 @@ mouse input with it on, whether anything broke with it off.
 
 Steps:
 1. In Settings, Price check, turn on **Also open on the game's own
-   Ctrl+Alt+C** and save.
-2. Hover an item and press `Ctrl+Alt+C` yourself. Then paste (`Ctrl+V`) into a
+   Ctrl+C** and save.
+2. Hover an item and press `Ctrl+C` yourself. Then paste (`Ctrl+V`) into a
    text editor outside the game.
-3. Back in game, press `Ctrl+Alt+C` on a second item, then `Ctrl+D` on a third.
-4. Turn the option off again, save, and press `Ctrl+Alt+C` on an item.
+3. Back in game, press `Ctrl+C` on a second item, then `Ctrl+D` on a third.
+4. Turn the option off again, save, and press `Ctrl+C` on an item.
 
 Expected: (2) a locked price check opens for the item (dimmed background,
 like `Ctrl+Alt+D`) and the pasted text is the item with its advanced mod
@@ -405,12 +405,12 @@ If it fails, report: whether the panel opened, whether the game still copied
 Steps:
 1. In Settings, Price check, turn on **Open on any copied item (clipboard
    watch)** and save.
-2. Hover an item and press `Ctrl+Alt+C`. Close the panel, then press `Ctrl+C`
+2. Hover an item and press `Ctrl+C`. Close the panel, then press `Ctrl+Alt+C`
    on another item.
 3. Press `Ctrl+D` on an item.
 4. Switch to another window (`Super+Tab`), copy any text there, switch back
    to the game.
-5. Turn the option off again, save, and press `Ctrl+Alt+C` on an item.
+5. Turn the option off again, save, and press `Ctrl+C` on an item.
 
 Expected: (2) each copy opens a locked price check for that item; the one
 copied with plain `Ctrl+C` shows fewer mod details (expected, the setting's

@@ -79,8 +79,8 @@ export function stashSearchSequence(text: string): { clipboard: string; keys: Ke
   return { clipboard: text, keys: [k("F", "CTRL"), k("V", "CTRL"), k("Return")] };
 }
 
-// EE2 pressKeysToCopyItemText: Ctrl + C merged with the game's "show
-// advanced item descriptions" key; sendKeys presses the modifiers as keys,
+// EE2 pressKeysToCopyItemText: plain Ctrl + C since PoE2 1.0 (see
+// copyItemShortcut); sendKeys presses the modifiers as keys,
 // so a hotkey modifier the user still holds does no harm.
 export function copyChord(showModsKey: string): KeyStep {
   const keys = copyItemShortcut(showModsKey).split(" + ");

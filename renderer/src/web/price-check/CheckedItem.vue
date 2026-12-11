@@ -1,5 +1,5 @@
 <template>
-  <div v-if="noUniqueSelection" class="p-4 layout-column min-h-0">
+  <div v-if="noUniqueSelection" class="layout-column min-h-0 p-4">
     <filter-name :filters="itemFilters" :item="item" />
     <price-trend :item="item" :filters="itemFilters" />
     <filters-block
@@ -24,7 +24,7 @@
       :filters="itemFilters"
       :item="item"
     />
-    <div v-if="!doSearch" class="flex justify-between items-center">
+    <div v-if="!doSearch" class="flex items-center justify-between">
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
         <button class="btn" @click="doSearch = true" style="min-width: 5rem">
           {{ t("Search") }}
@@ -49,7 +49,7 @@
         <a
           href="https://poe.ninja/support"
           target="_blank"
-          class="bg-gray-900 px-1 rounded"
+          class="rounded bg-gray-900 px-1"
           >poe.ninja</a
         >
       </i18n-t>
@@ -146,11 +146,7 @@ export default defineComponent({
       (item, prevItem) => {
         performance.mark("checked-item-item-changed");
         const prevCurrency =
-          presets.value != null ? itemFilters.value.trade.currency : undefined;
-        const prevListingType =
-          presets.value != null
-            ? itemFilters.value.trade.listingType
-            : undefined;
+          presets.value != null ? itemFilters.value.trade.currency : null;
 
         presets.value = createPresets(item, {
           league: leagues.selectedId.value!,
@@ -162,15 +158,12 @@ export default defineComponent({
               AppConfig().realm === "pc-ggg") ||
             AppConfig().preferredTradeSite === "www",
           currency:
-            widget.value.rememberCurrency ||
-            (prevItem &&
-              item.info.namespace === prevItem.info.namespace &&
-              item.info.refName === prevItem.info.refName)
+            prevItem &&
+            item.info.namespace === prevItem.info.namespace &&
+            item.info.refName === prevItem.info.refName
               ? prevCurrency
-              : undefined,
-          listingType: widget.value.rememberListingType
-            ? prevListingType
-            : undefined,
+              : widget.value.defaultCurrency,
+          listingType: widget.value.listingType,
           defaultAllSelected: widget.value.defaultAllSelected,
         });
 
@@ -182,12 +175,12 @@ export default defineComponent({
         } else {
           doSearch.value = Boolean(
             item.rarity === ItemRarity.Unique ||
-              item.category === ItemCategory.HeistBlueprint ||
-              item.category === ItemCategory.SanctumRelic ||
-              item.category === ItemCategory.Charm ||
-              !CATEGORY_TO_TRADE_ID.has(item.category!) ||
-              item.isUnidentified ||
-              item.isVeiled,
+            item.category === ItemCategory.HeistBlueprint ||
+            item.category === ItemCategory.SanctumRelic ||
+            item.category === ItemCategory.Charm ||
+            !CATEGORY_TO_TRADE_ID.has(item.category!) ||
+            item.isUnidentified ||
+            item.isVeiled,
           );
         }
 
