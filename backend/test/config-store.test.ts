@@ -75,6 +75,14 @@ describe("ConfigStore", () => {
     expect(fs.existsSync(path.join(dir, "config.json"))).toBe(false);
   });
 
+  test("imports an EE2 1.0.102+ config as configVersion 36", async () => {
+    const ee2 = path.join(root, "ee2-config-37.json");
+    fs.writeFileSync(ee2, JSON.stringify({ configVersion: 37, leagueId: "Standard" }));
+    const store = new ConfigStore(freshDir(), logger().l, ee2);
+    expect(store.importEe2Once()).toBe(true);
+    expect(JSON.parse((await store.load())!)).toEqual({ configVersion: 36, leagueId: "Standard" });
+  });
+
   test("never overwrites an existing config", async () => {
     const dir = freshDir();
     const store = new ConfigStore(dir, logger().l, EE2);

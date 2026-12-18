@@ -5,13 +5,39 @@
 // - atomic writes (`.writing` + rename) and no exit on a failed write;
 // - invalid JSON on disk is moved aside to `config.json.bad-<ts>` and
 //   served as `null`, so the renderer starts from defaults;
-// - EE2's config is imported once into an empty config dir;
+// - EE2's config is imported once into an empty config dir, with its
+//   configVersion capped at EE2_LAST_SHARED_VERSION;
 // - host-config.json caches the last HostConfig so binds exist before any
 //   page connects.
 import fs from "node:fs";
 import path from "node:path";
 import type { HostConfig } from "../../ipc/types";
 import type { Logger } from "./logger";
+
+// OmaExiled's renderer numbers its config versions on from EE2's 36 (its 37
+// is OmaExiled's own copy-trigger migration), so EE2 37+ configs would skip
+// OmaExiled migrations. Importing them as 36 runs every OmaExiled migration;
+// the ones that port later EE2 migrations keep values already set.
+export const EE2_LAST_SHARED_VERSION = 36;
+
+export function capEe2ConfigVersion(contents: string): string {
+  let config: unknown;
+  try {
+    config = JSON.parse(contents);
+  } catch {
+    return contents; // load() moves invalid JSON aside
+  }
+  if (
+    !config ||
+    typeof config !== "object" ||
+    typeof (config as { configVersion?: unknown }).configVersion !== "number" ||
+    (config as { configVersion: number }).configVersion <= EE2_LAST_SHARED_VERSION
+  ) {
+    return contents;
+  }
+  (config as { configVersion: number }).configVersion = EE2_LAST_SHARED_VERSION;
+  return JSON.stringify(config);
+}
 
 export class ConfigStore {
   private isTmpFile = false;
@@ -44,7 +70,7 @@ export class ConfigStore {
     }
     try {
       fs.mkdirSync(this.dir, { recursive: true });
-      writeAtomic(this.cfgPath, contents);
+      writeAtomic(this.cfgPath, capEe2ConfigVersion(contents));
       fs.writeFileSync(marker, `${this.ee2Config}\n`);
       this.logger.write(`info [ConfigStore] Imported Exiled Exchange 2 config from ${this.ee2Config}`);
       return true;

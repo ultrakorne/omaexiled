@@ -376,7 +376,7 @@ that already has a non-OmaExiled bind at startup (the user's old
 
 | Path | What |
 |---|---|
-| `renderer/` | EE2's Vue app, trimmed (vendored from upstream `cca30662`, synced to `dc2a099b` = EE2 v1.0.101; `git log -- renderer` shows every change) |
+| `renderer/` | EE2's Vue app, trimmed (vendored from upstream `cca30662`, synced to `a025aebe` = EE2 v1.0.104; `git log -- renderer` shows every change) |
 | `ipc/` | event types shared by renderer and backend |
 | `backend/` | Bun backend (`src/`, `test/`) |
 | `host/` | Qt 6 host (`omaexiled-host.pro`, `src/`, `qml/`) |

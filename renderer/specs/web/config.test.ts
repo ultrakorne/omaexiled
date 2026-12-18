@@ -113,7 +113,7 @@ function expectValid(config: Config) {
   expect(new Set(ids).size).toBe(ids.length);
   // OverlayWindow's topmostWidget needs a numeric z-order
   expect(config.widgets.some((w) => typeof w.wmZorder === "number")).toBe(true);
-  expect(config.configVersion).toBe(39);
+  expect(config.configVersion).toBe(40);
 }
 
 function hostConfig(config: Config) {
@@ -191,6 +191,29 @@ describe("upgradeConfig", () => {
     expect(itemCheck(config).filterBladeKey).toBe(null);
   });
 
+  it("shows the item check links in price check for a configVersion 39 config", () => {
+    const v39: any = defaultConfig();
+    v39.configVersion = 39;
+    const pc = v39.widgets.find((w: any) => w.wmType === "price-check");
+    delete pc.showItemCheck;
+    const config = upgradeConfig(v39);
+    expectValid(config);
+    const upgraded: any = config.widgets.find((w) => w.wmType === "price-check");
+    expect(upgraded.showItemCheck).toBe(true);
+  });
+
+  it("keeps the item check links setting of an EE2 1.0.102 config", () => {
+    const ee2 = ee2Config();
+    ee2.configVersion = 36; // as the backend imports EE2's 37
+    ee2.widgets.find((w: any) => w.wmType === "price-check").showItemCheck =
+      false;
+    const config = upgradeConfig(ee2);
+    expectValid(config);
+    const upgraded: any = config.widgets.find((w) => w.wmType === "price-check");
+    expect(upgraded.showItemCheck).toBe(false);
+    expect(config.gameCopyBind).toBe(false);
+  });
+
   it("keeps the FilterBlade hotkey of an EE2 0.16.5 config", () => {
     const ee2 = ee2Config();
     ee2.configVersion = 36;
@@ -230,7 +253,7 @@ describe("upgradeConfig", () => {
     expect(itemCheck(upgradeConfig(config)).hotkey).toBe(null);
   });
 
-  it.each(Array.from({ length: 37 }, (_, v) => v))(
+  it.each(Array.from({ length: 40 }, (_, v) => v))(
     "runs from configVersion %i, with and without the EE2 widgets",
     (version) => {
       const ee2 = ee2Config();

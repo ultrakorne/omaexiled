@@ -164,7 +164,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 39,
+  configVersion: 40,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -854,6 +854,17 @@ function upgradeConfig(_config: Config): Config {
     if (itemCheck.filterBladeKey === undefined) itemCheck.filterBladeKey = null;
 
     config.configVersion = 39;
+  }
+
+  if (config.configVersion < 40) {
+    // NOTE: EE2 v1.0.102 (its configVersion 37), which the backend imports
+    // as 36: keep a value an EE2 config already has
+    const priceCheck = config.widgets.find(
+      (w) => w.wmType === "price-check",
+    ) as widget.PriceCheckWidget;
+    priceCheck.showItemCheck ??= true;
+
+    config.configVersion = 40;
   }
   /* eslint-enable */
 
